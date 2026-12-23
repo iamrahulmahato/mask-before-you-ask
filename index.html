@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Remove names, emails, phone numbers, API keys and card numbers before you paste text into an AI chatbot, then put them back into the reply. Runs entirely in your browser." />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#020202" />
+    <title>Mask Before You Ask: hide private data before you prompt an AI</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mask-input">Skip to the text box</a>
+
+    <!-- Reusable icons. Inline so the page needs no extra requests. -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.6 5.3 4.2 8.9 9.5 9.5-5.3.6-8.9 4.2-9.5 9.5-.6-5.3-4.2-8.9-9.5-9.5 5.3-.6 8.9-4.2 9.5-9.5Z" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5" /><path d="M5 15V6a2.5 2.5 0 0 1 2.5-2.5H15" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 3.5v5h5" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m3 3 18 18M8.2 6.1A6.5 6.5 0 0 1 18.4 10a4.5 4.5 0 0 1 2.4 7.6M16.5 19H7a5 5 0 0 1-1.9-9.6" /></symbol>
+      <symbol id="i-memory" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2.5" /><path d="M8 10v4M12 10v4M16 10v4M8 3v3M16 3v3M8 18v3M16 18v3" /></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z" /><path d="M12 10v4M12 17h.01" /></symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5" /><path d="M9 4V3h6v1M9 11h6M9 15h4" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z" /></symbol>
+      <symbol id="i-star7" viewBox="0 0 100 100"><path d="M50 2 59.6 30.2 89 18.8 71.5 45.1 98.8 61.1 67.2 63.7 71.7 95 50 72 28.3 95 32.8 63.7 1.2 61.1 28.5 45.1 11 18.8 40.4 30.2Z" /></symbol>
+    </svg>
+
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <svg class="brand__mark" viewBox="0 0 120 120" aria-hidden="true">
+          <path class="brand__body" d="M20 60a40 40 0 0 1 80 0v34a13.3 10 0 0 1-26.7 0 13.3 10 0 0 1-26.6 0A13.3 10 0 0 1 20 94Z" />
+          <path class="brand__mask" fill-rule="evenodd" d="M27 55c0-9 9-11 19-9 6 1 10 3 14 3s8-2 14-3c10-2 19 0 19 9 0 9-7 13-16 12-7-1-11-5-17-5s-10 4-17 5c-9 1-16-3-16-12Zm13 1a6.5 8.5 0 1 0 13 0 6.5 8.5 0 1 0-13 0Zm27 0a6.5 8.5 0 1 0 13 0 6.5 8.5 0 1 0-13 0Z" />
+          <rect class="brand__eye" x="43" y="49" width="7" height="14" rx="3.5" transform="rotate(-10 46.5 56)" />
+          <rect class="brand__eye" x="70" y="49" width="7" height="14" rx="3.5" transform="rotate(-10 73.5 56)" />
+        </svg>
+        <!-- Styled as one word for the eye; read as four words by screen readers. -->
+        <span class="brand__name" aria-hidden="true">Mask<span class="brand__light">Before</span>You<span class="brand__ask">Ask</span></span>
+        <span class="visually-hidden">Mask Before You Ask, back to top</span>
+      </a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#review">Review</a>
+        <a href="#restore">Restore</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <p class="status-pill" title="This page has no server and the browser blocks every network request it could make.">
+        <span class="status-pill__dot" aria-hidden="true"></span>
+        Local only
+      </p>
+    </header>
+
+    <!-- Drops down a few seconds after the page opens. The repo link also appears in the footer. -->
+    <aside class="star-drop" id="star-drop" aria-labelledby="star-drop-title" hidden>
+      <span class="star-drop__badge" aria-hidden="true"><svg><use href="#i-star7" /></svg></span>
+      <div class="star-drop__text">
+        <p class="star-drop__title" id="star-drop-title">Made by Rahul Mahato</p>
+        <p class="star-drop__body">If this helped you, give the repo a star. It really helps!</p>
+        <a class="btn btn--star" href="https://github.com/iamrahulmahato/mask-before-you-ask" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-star" /></svg>
+          Star on GitHub
+        </a>
+      </div>
+      <button type="button" class="star-drop__close" data-close aria-label="Dismiss">
+        <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+    </aside>
+
+    <main id="top">
+      <!-- 01 · Paste and mask -->
+      <section class="hero" id="mask" aria-labelledby="hero-title">
+        <div class="hero__fx" aria-hidden="true">
+          <div class="portal">
+            <span class="portal__ring"></span><span class="portal__ring"></span>
+            <span class="portal__ring"></span><span class="portal__ring"></span>
+            <span class="portal__pulse"></span>
+          </div>
+          <div class="portal__bars" data-bars></div>
+          <span class="portal__line"></span>
+          <svg class="ribbons" data-ribbons viewBox="0 0 1440 420" preserveAspectRatio="none"></svg>
+          <canvas class="particles" data-particles></canvas>
+          <svg class="deco-star deco-star--a"><use href="#i-star7" /></svg>
+          <svg class="deco-star deco-star--b"><use href="#i-star7" /></svg>
+          <svg class="deco-star deco-star--c"><use href="#i-star7" /></svg>
+          <span class="float-chip float-chip--1" data-type="EMAIL">[EMAIL_1]</span>
+          <span class="float-chip float-chip--2" data-type="PERSON">[PERSON_1]</span>
+          <span class="float-chip float-chip--3" data-type="SECRET">[SECRET_1]</span>
+          <span class="float-chip float-chip--4" data-type="CARD">[CARD_1]</span>
+          <span class="float-chip float-chip--5" data-type="PHONE">[PHONE_1]</span>
+          <span class="float-chip float-chip--6" data-type="IP">[IP_1]</span>
+        </div>
+
+        <div class="hero__content">
+          <p class="eyebrow">
+            <svg class="eyebrow__star" aria-hidden="true"><use href="#i-star7" /></svg>
+            Runs 100% in your browser
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line">Mask before</span>
+            <span class="hero__line">you <span class="marker">ask.</span></span>
+          </h1>
+          <p class="hero__lede">
+            Paste what you want to send to ChatGPT or any AI. Names, emails, keys and card numbers become
+            placeholders like <code class="inline-ph" data-type="PERSON">[PERSON_1]</code>, then come back
+            in the reply. Nothing leaves this tab.
+          </p>
+
+          <form class="prompt" id="mask-form" novalidate>
+            <div class="prompt__mascot" data-mascot="mask"></div>
+            <div class="prompt__field">
+              <label class="prompt__label" for="mask-input">
+                <span class="step-num">01</span> Text you want to send to an AI
+              </label>
+              <textarea id="mask-input" class="prompt__input" rows="4" spellcheck="false"
+                placeholder="Paste an email, a support ticket, a log file..."></textarea>
+              <span class="typewriter" data-typewriter aria-hidden="true"></span>
+              <span class="prompt__scan" aria-hidden="true"></span>
+            </div>
+            <div class="prompt__bar">
+              <button type="button" class="btn btn--ghost" id="example-button">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                Try an example
+              </button>
+              <span class="prompt__hint" id="mask-hint" aria-live="polite"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+              <button type="submit" class="btn btn--primary" id="mask-button">
+                Mask
+                <svg class="icon icon--sparkle" aria-hidden="true"><use href="#i-sparkle" /></svg>
+              </button>
+            </div>
+          </form>
+
+          <ul class="trust" aria-label="Privacy at a glance">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-cloud-off" /></svg>No server</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-memory" /></svg>Memory only</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>No tracking</li>
+          </ul>
+        </div>
+
+        <a class="spin-badge" href="#privacy" aria-label="Nothing leaves this tab, 100% local. Read the privacy guarantee">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="badge-path" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
+            <g class="spin-badge__ring">
+              <text><textPath href="#badge-path" textLength="286" lengthAdjust="spacing">NOTHING LEAVES THIS TAB • 100% LOCAL •</textPath></text>
+            </g>
+            <g class="spin-badge__lock">
+              <rect x="47" y="57" width="26" height="20" rx="4" />
+              <path d="M52 57v-5a8 8 0 0 1 16 0v5" />
+            </g>
+          </svg>
+        </a>
+      </section>
+
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon__band ribbon__band--back"><div class="ribbon__track" data-marquee="Emails,Phone numbers,Card numbers,API keys,IP addresses,Names,Your own terms"></div></div>
+        <div class="ribbon__band ribbon__band--front"><div class="ribbon__track" data-marquee="Mask,Copy,Ask,Restore"></div></div>
+      </div>
+
+      <!-- 02 · Review and copy -->
+      <section class="section" id="review" aria-labelledby="review-title">
+        <div class="section__head" data-reveal>
+          <p class="kicker"><span class="step-num">02</span> Review</p>
+          <h2 class="section__title" id="review-title">See what gets hidden, then copy</h2>
+          <p class="section__lede">Click a highlight to keep it visible if it is not private. Settings apply instantly.</p>
+        </div>
+
+        <div class="window" data-reveal data-spotlight>
+          <div class="window__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window__title">session<span>.masked</span></span>
+            <button type="button" class="btn btn--danger" id="clear-button">
+              <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+              <span data-label>Clear everything</span>
+            </button>
+          </div>
+
+          <div class="review">
+            <div class="stats">
+              <p class="stats__summary" id="summary" role="status" aria-live="polite">Nothing masked yet.</p>
+              <ul class="stats__chips" id="summary-chips" aria-label="Items found by type"></ul>
+            </div>
+
+            <div class="review__panes">
+              <article class="pane" aria-labelledby="original-title">
+                <header class="pane__head">
+                  <h3 class="pane__title" id="original-title"><span class="pane__dot pane__dot--pink" aria-hidden="true"></span>Original</h3>
+                  <span class="pane__hint">Click a highlight to un-mask it</span>
+                </header>
+                <div class="pane__text" id="original-output">
+                  <div class="empty">
+                    <span class="empty__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <p>Your text shows up here with every private item highlighted and labelled.</p>
+                    <button type="button" class="btn btn--ghost btn--small" data-example>
+                      <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>Try an example
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="pane pane--masked" aria-labelledby="masked-title">
+                <header class="pane__head">
+                  <h3 class="pane__title" id="masked-title"><span class="pane__dot pane__dot--green" aria-hidden="true"></span>Masked</h3>
+                  <button type="button" class="btn btn--copy" id="copy-masked" disabled>
+                    <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy" /></svg>
+                    <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
+                    <span data-label>Copy</span>
+                  </button>
+                </header>
+                <div class="pane__text pane__text--mono" id="masked-output" tabindex="0" aria-label="Masked text">
+                  <div class="empty">
+                    <span class="empty__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <p>The safe version appears here, ready to paste into any AI.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside class="settings" aria-labelledby="settings-title">
+            <h3 class="settings__title" id="settings-title">Detection settings</h3>
+
+            <details class="acc" open>
+              <summary class="acc__head">
+                What to find <span class="acc__meta" id="enabled-count"></span>
+                <svg class="icon acc__chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <ul class="toggles" id="type-toggles"></ul>
+            </details>
+
+            <details class="acc" open>
+              <summary class="acc__head">
+                Custom terms <span class="acc__meta" id="term-count"></span>
+                <svg class="icon acc__chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <form class="term-form" id="term-form" novalidate>
+                <label class="visually-hidden" for="term-input">Term to always mask</label>
+                <input class="input" id="term-input" type="text" autocomplete="off" spellcheck="false"
+                  placeholder="e.g. Northwind Labs" aria-describedby="term-help term-error" />
+                <button class="btn btn--ghost btn--small" type="submit">Add</button>
+              </form>
+              <p class="field-help" id="term-help">Company, project or product names that should always be hidden.</p>
+              <p class="field-error" id="term-error" role="alert"></p>
+              <ul class="term-list" id="term-list" aria-label="Custom terms"></ul>
+            </details>
+
+            <details class="acc">
+              <summary class="acc__head">
+                Kept visible <span class="acc__meta" id="kept-count"></span>
+                <svg class="icon acc__chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+              </summary>
+              <p class="field-help" id="kept-empty">Nothing yet. Click a highlight to keep a false positive visible.</p>
+              <ul class="kept-list" id="kept-list" aria-label="Values kept visible"></ul>
+            </details>
+
+            <div class="switch-row">
+              <input class="switch" type="checkbox" role="switch" id="instruction-toggle" aria-describedby="instruction-help" />
+              <label for="instruction-toggle">Ask the AI to keep placeholders</label>
+              <p class="field-help" id="instruction-help">Adds one line at the top of the masked text.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 03 · Restore the reply -->
+      <section class="section" id="restore" aria-labelledby="restore-title">
+        <div class="section__head" data-reveal>
+          <p class="kicker"><span class="step-num">03</span> Restore</p>
+          <h2 class="section__title" id="restore-title">Paste the AI's reply, get your details back</h2>
+          <p class="section__lede">Works even if the AI drops the brackets or changes the capitals. Unknown placeholders are flagged.</p>
+        </div>
+
+        <div class="window window--restore" data-reveal data-spotlight>
+          <div class="window__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window__title">reply<span>.restore</span></span>
+            <span class="vault-pill" id="vault-pill"><svg class="icon" aria-hidden="true"><use href="#i-memory" /></svg><span id="vault-pill-text">Vault empty</span></span>
+          </div>
+
+          <div class="restore">
+            <form class="prompt prompt--compact" id="restore-form" novalidate>
+              <div class="prompt__mascot" data-mascot="restore"></div>
+              <div class="prompt__field">
+                <label class="prompt__label" for="reply-input">The AI's reply</label>
+                <textarea id="reply-input" class="prompt__input" rows="7" spellcheck="false"
+                  placeholder="Paste the answer that contains placeholders like [PERSON_1]..."></textarea>
+                <span class="prompt__scan" aria-hidden="true"></span>
+              </div>
+              <div class="prompt__bar">
+                <button type="button" class="btn btn--ghost" id="sample-reply-button" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+                  Try a sample reply
+                </button>
+                <span class="prompt__hint" id="restore-hint" aria-live="polite"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                <button type="submit" class="btn btn--primary" id="restore-button">
+                  Restore
+                  <svg class="icon icon--sparkle" aria-hidden="true"><use href="#i-sparkle" /></svg>
+                </button>
+              </div>
+            </form>
+
+            <article class="pane pane--restored" aria-labelledby="restored-title">
+              <header class="pane__head">
+                <h3 class="pane__title" id="restored-title"><span class="pane__dot pane__dot--lime" aria-hidden="true"></span>Restored</h3>
+                <button type="button" class="btn btn--copy" id="copy-restored" disabled>
+                  <svg class="icon icon--copy" aria-hidden="true"><use href="#i-copy" /></svg>
+                  <svg class="icon icon--check" aria-hidden="true"><use href="#i-check" /></svg>
+                  <span data-label>Copy</span>
+                </button>
+              </header>
+              <div class="notice" id="restore-notice" role="status" aria-live="polite"></div>
+              <div class="pane__text" id="restored-output" tabindex="0" aria-label="Restored text">
+                <div class="empty">
+                  <span class="empty__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <p>Your original details are put back here.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <details class="vault">
+            <summary class="vault__head">
+              Session vault
+              <span class="acc__meta">placeholder to original, held in memory only</span>
+              <svg class="icon acc__chevron" aria-hidden="true"><use href="#i-chevron" /></svg>
+            </summary>
+            <p class="field-help" id="vault-empty">Empty. Mask some text to fill it.</p>
+            <table class="vault__table" id="vault-table">
+              <caption class="visually-hidden">Placeholders and the values they hide</caption>
+              <thead><tr><th scope="col">Placeholder</th><th scope="col">Original value</th></tr></thead>
+              <tbody id="vault-rows"></tbody>
+            </table>
+          </details>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section section--how" id="how" aria-labelledby="how-title">
+        <div class="section__head" data-reveal>
+          <p class="kicker">How it works</p>
+          <h2 class="section__title" id="how-title">Three steps, zero servers</h2>
+        </div>
+        <ol class="steps">
+          <li class="step" data-reveal data-spotlight>
+            <span class="step__icon step__icon--pink"><svg class="icon" aria-hidden="true"><use href="#i-paste" /></svg></span>
+            <h3>Paste and mask</h3>
+            <p>Seven detectors scan your text in the browser. Each private value gets a placeholder, and the same value always gets the same one.</p>
+          </li>
+          <li class="step" data-reveal data-spotlight>
+            <span class="step__icon step__icon--lime"><svg class="icon" aria-hidden="true"><use href="#i-send" /></svg></span>
+            <h3>Copy and ask</h3>
+            <p>Send the masked text to any AI. It sees <code class="inline-ph" data-type="EMAIL">[EMAIL_1]</code> instead of your address and can still help.</p>
+          </li>
+          <li class="step" data-reveal data-spotlight>
+            <span class="step__icon step__icon--green"><svg class="icon" aria-hidden="true"><use href="#i-restore" /></svg></span>
+            <h3>Paste and restore</h3>
+            <p>Paste the reply back. Placeholders turn into your real details again, using a map that only exists in this tab.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Privacy -->
+      <section class="section section--privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="privacy" data-reveal data-spotlight>
+          <div class="privacy__intro">
+            <p class="kicker">Privacy guarantee</p>
+            <h2 class="section__title" id="privacy-title">Your text never leaves your device</h2>
+            <p>There is no backend to send it to. The page is a set of static files, and a strict Content Security Policy tells the browser to block every network request the page could make.</p>
+          </div>
+          <ul class="guarantees">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-cloud-off" /></svg><div><strong>No network</strong><span>No backend, analytics, external fonts or CDNs. <code>connect-src 'none'</code> blocks fetch at the browser level.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-memory" /></svg><div><strong>Memory only</strong><span>The placeholder map is never written to localStorage. Closing the tab erases it, and you are warned first.</span></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg><div><strong>No HTML injection</strong><span>Your text is shown with <code>textContent</code> only, so pasted code can never run.</span></div></li>
+          </ul>
+          <p class="callout">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert" /></svg>
+            Detection is pattern-based and can miss things. Always read the masked text before you send it.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Made by <strong>Rahul Mahato</strong> ·
+        <a href="https://github.com/iamrahulmahato/mask-before-you-ask" target="_blank" rel="noopener noreferrer">Star the repo on GitHub</a>
+      </p>
+      <p>TypeScript, Vite and plain CSS · MVC in the browser · No cookies, no analytics, no server.</p>
+    </footer>
+  </body>
+</html>
