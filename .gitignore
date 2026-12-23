@@ -1,8 +1,11 @@
 node_modules/
 dist/
 coverage/
-.vercel/
 *.log
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# Vercel CLI: project link and downloaded tokens
+.vercel
+.env*

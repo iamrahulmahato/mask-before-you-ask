@@ -2,6 +2,8 @@
 
 Hide names, emails, phone numbers, API keys and card numbers before you paste text into an AI chatbot, then put them back into the reply. Everything runs in your browser.
 
+**Live demo: [mask-before-you-ask.vercel.app](https://mask-before-you-ask.vercel.app)**
+
 <!-- Replace with a short GIF of the full flow (example, mask, copy, sample reply, restore), e.g. docs/demo.gif -->
 ![Mask Before You Ask: the hero with the text box and the ghost mascot](docs/screenshot-hero.png)
 
