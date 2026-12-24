@@ -1,4 +1,4 @@
-import { toMatch, type Detector } from './Detector';
+import { findAll, type Detector } from './Detector';
 import type { Match } from '../types';
 
 // 13 to 19 digits, written solid or in groups separated by single spaces or dashes.
@@ -8,9 +8,7 @@ export class CreditCardDetector implements Detector {
   readonly type = 'CARD';
 
   detect(text: string): Match[] {
-    return [...text.matchAll(CANDIDATE)]
-      .filter((m) => isCardNumber(m[0]))
-      .map((m) => toMatch(this.type, text, m.index, m.index + m[0].length));
+    return findAll(this.type, text, CANDIDATE).filter((m) => isCardNumber(m.value));
   }
 }
 

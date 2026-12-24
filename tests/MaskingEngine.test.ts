@@ -4,7 +4,7 @@ import { AI_INSTRUCTION, MaskingEngine, summarize } from '../src/models/MaskingE
 import { PlaceholderVault } from '../src/models/PlaceholderVault';
 import { SettingsModel } from '../src/models/SettingsModel';
 import type { EntityType } from '../src/models/types';
-import { createModels } from './createApp';
+import { createModels } from './createModels';
 
 /** A detector that returns fixed spans, so overlap rules can be tested precisely. */
 function fixed(type: EntityType, spans: [number, number][]): Detector {
@@ -36,14 +36,14 @@ describe('MaskingEngine', () => {
     );
   });
 
-  it('treats different spellings of one value as the same value', () => {
+  it('treats different spellings as one value', () => {
     const { engine, settings } = createModels();
     settings.setAddInstruction(false);
     const { maskedText } = engine.mask('4111 1111 1111 1111 or 4111-1111-1111-1111, Priya@Example.com or priya@example.com');
     expect(maskedText).toBe('[CARD_1] or [CARD_1], [EMAIL_1] or [EMAIL_1]');
   });
 
-  it('keeps placeholders stable across separate messages in one session', () => {
+  it('keeps placeholders across messages', () => {
     const { engine, settings } = createModels();
     settings.setAddInstruction(false);
     engine.mask('First message from a@example.com');
@@ -63,7 +63,7 @@ describe('MaskingEngine', () => {
       expect(engine.mask('abcdefghijkl').maskedText).toBe('abc[CARD_1]');
     });
 
-    it('lets the earlier detector win when two matches are the same length', () => {
+    it('lets the earlier detector win a tie', () => {
       const engine = engineWith(fixed('TERM', [[0, 5]]), fixed('PERSON', [[0, 5]]));
       expect(engine.mask('Priya').maskedText).toBe('[TERM_1]');
     });
@@ -81,7 +81,7 @@ describe('MaskingEngine', () => {
     expect(engine.mask('Mail a@example.com from 10.0.0.1').maskedText).toBe('Mail a@example.com from [IP_1]');
   });
 
-  it('leaves values the user kept visible, and shows them as kept', () => {
+  it('leaves kept values visible', () => {
     const { engine, settings } = createModels();
     settings.setAddInstruction(false);
     settings.keepVisible('10.0.0.1');
@@ -90,7 +90,7 @@ describe('MaskingEngine', () => {
     expect(result.segments).toContainEqual({ kind: 'kept', text: '10.0.0.1', type: 'IP' });
   });
 
-  it('does not let a kept value hide a different secret inside it', () => {
+  it('still masks a secret inside a kept value', () => {
     const settings = new SettingsModel();
     settings.setAddInstruction(false);
     const engine = new MaskingEngine([fixed('PERSON', [[0, 15]]), fixed('TERM', [[6, 15]])], new PlaceholderVault(), settings);
@@ -99,7 +99,7 @@ describe('MaskingEngine', () => {
     expect(engine.mask('Priya Northwind').maskedText).toBe('Priya [TERM_1]');
   });
 
-  it('splits the input into segments that rebuild the original text', () => {
+  it('returns segments that rebuild the input', () => {
     const { engine } = createModels();
     const text = 'Hi Priya Sharma, your IP is 203.0.113.42.';
     const { segments } = engine.mask(text);
@@ -114,7 +114,7 @@ describe('MaskingEngine', () => {
   });
 
   describe('instruction line', () => {
-    it('is added at the top when enabled and something was masked', () => {
+    it('is added when something was masked', () => {
       const { engine } = createModels();
       const result = engine.mask('Mail a@example.com');
       expect(result.instruction).toBe(AI_INSTRUCTION);

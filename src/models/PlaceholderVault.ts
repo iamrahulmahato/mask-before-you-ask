@@ -2,11 +2,8 @@ import { Observable } from './Observable';
 import type { EntityType, VaultEntry } from './types';
 
 /**
- * Two-way map between placeholders and the values they hide.
- *
- * It lives only in memory, on purpose: localStorage would leave the user's private
- * values on disk long after the tab is closed. The cost is that a reload forgets the
- * mapping, which the UI warns about before the tab closes.
+ * Memory only: localStorage would leave private values on disk after the tab closes.
+ * The cost is that a reload forgets the mapping, which the UI warns about.
  */
 export class PlaceholderVault extends Observable {
   private readonly byValue = new Map<string, VaultEntry>();

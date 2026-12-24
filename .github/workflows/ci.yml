@@ -1,6 +1,5 @@
 name: CI
 
-# Lint, test and build on every push. Pushes to main are also deployed to GitHub Pages.
 on:
   push:
   pull_request:

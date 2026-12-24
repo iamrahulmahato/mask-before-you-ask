@@ -1,27 +1,15 @@
-import { h, svg } from '../dom';
+import { h, query, svg } from '../dom';
 import { startParticles } from './particles';
 
-/**
- * Decoration only: nothing here reads or changes app state, so it sits outside MVC
- * and main.ts simply switches it on.
- */
 export function startAmbientEffects(root: ParentNode): void {
-  const canvas = root.querySelector('[data-particles]');
-  if (canvas instanceof HTMLCanvasElement) startParticles(canvas);
-
-  const bars = root.querySelector('[data-bars]');
-  if (bars instanceof HTMLElement) buildBars(bars);
-
-  const ribbons = root.querySelector('[data-ribbons]');
-  if (ribbons instanceof SVGSVGElement) buildRibbons(ribbons);
-
+  startParticles(query(root, '[data-particles]', HTMLCanvasElement));
+  buildBars(query(root, '[data-bars]'));
+  buildRibbons(query(root, '[data-ribbons]', SVGSVGElement));
   for (const track of root.querySelectorAll<HTMLElement>('[data-marquee]')) buildMarquee(track);
-
   revealOnScroll(root.querySelectorAll('[data-reveal]'));
   for (const el of root.querySelectorAll<HTMLElement>('[data-spotlight]')) followPointer(el);
 }
 
-/** The glowing "sound wave" columns behind the prompt card, symmetric like the reference video. */
 function buildBars(container: HTMLElement): void {
   const heights = [18, 30, 44, 34, 58, 48, 74, 64, 96, 64, 74, 48, 58, 34, 44, 30, 18];
   heights.forEach((height, i) => {
@@ -32,7 +20,6 @@ function buildBars(container: HTMLElement): void {
   });
 }
 
-/** Two bundles of dotted waves that converge on the card from the left and right. */
 function buildRibbons(root: SVGSVGElement): void {
   const defs = svg('defs');
   const gradient = svg('linearGradient', { id: 'ribbon-fade', x1: 0, x2: 1, y1: 0, y2: 0 });
@@ -59,7 +46,7 @@ function buildRibbons(root: SVGSVGElement): void {
   }
 }
 
-/** Repeats the words enough times to fill the band, twice, so the loop is seamless. */
+/** Two identical groups, so the scroll to -50% loops without a jump. */
 function buildMarquee(track: HTMLElement): void {
   const words = (track.dataset.marquee ?? '').split(',');
   const group = (): HTMLElement => {
@@ -86,7 +73,6 @@ function revealOnScroll(elements: NodeListOf<Element>): void {
   for (const element of elements) observer.observe(element);
 }
 
-/** A soft light that follows the pointer across glass panels. */
 function followPointer(element: HTMLElement): void {
   element.addEventListener('pointermove', (event) => {
     const rect = element.getBoundingClientRect();

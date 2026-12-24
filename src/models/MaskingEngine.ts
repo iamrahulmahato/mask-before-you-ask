@@ -73,9 +73,9 @@ function countDistinct(segments: Segment[]): Partial<Record<EntityType, number>>
   return Object.fromEntries([...placeholders].map(([type, set]) => [type, set.size]));
 }
 
-const LIST = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
+const LIST_FORMAT = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 
-/** "Found 2 emails, 1 name, and 1 secret." */
+/** "Found 2 emails, 1 secret, and 1 name." */
 export function summarize(counts: Partial<Record<EntityType, number>>): string {
   const parts = ENTITY_TYPES.flatMap((type) => {
     const n = counts[type] ?? 0;
@@ -83,5 +83,5 @@ export function summarize(counts: Partial<Record<EntityType, number>>): string {
     const { singular, plural } = ENTITY_INFO[type];
     return [`${String(n)} ${n === 1 ? singular : plural}`];
   });
-  return parts.length === 0 ? 'No private data found.' : `Found ${LIST.format(parts)}.`;
+  return parts.length === 0 ? 'No private data found.' : `Found ${LIST_FORMAT.format(parts)}.`;
 }

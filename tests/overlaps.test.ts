@@ -5,7 +5,7 @@ import type { Match } from '../src/models/types';
 const span = (start: number, end: number): Match => ({ type: 'TERM', start, end, value: '' });
 
 describe('pickLongest', () => {
-  it('keeps the longest of overlapping spans and returns them in text order', () => {
+  it('keeps the longest spans, in text order', () => {
     expect(pickLongest([span(10, 12), span(0, 3), span(1, 8)])).toEqual([span(1, 8), span(10, 12)]);
   });
 

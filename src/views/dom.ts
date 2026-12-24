@@ -1,11 +1,6 @@
-/**
- * Small DOM helpers. Text always goes in through textContent, never through HTML
- * strings, so whatever the user pastes is displayed and never executed.
- */
-
 type Constructor<T extends Element> = abstract new (...args: never[]) => T;
 
-/** Finds an element that must exist. A missing one is a bug in index.html, so fail loudly. */
+/** A missing element is a bug in index.html, so fail loudly. */
 export function query<T extends Element = HTMLElement>(
   root: ParentNode,
   selector: string,
@@ -22,7 +17,7 @@ interface ElementOptions {
   attrs?: Record<string, string>;
 }
 
-/** Creates an element with optional class, text and attributes. */
+/** Text is set with textContent, never parsed as HTML, so pasted text is shown and never run. */
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   options: ElementOptions = {},
@@ -38,7 +33,6 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-/** Creates an SVG element; SVG needs its own namespace. */
 export function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}): SVGElementTagNameMap[K] {
   const element = document.createElementNS(SVG_NS, tag);
   for (const [name, value] of Object.entries(attrs)) element.setAttribute(name, String(value));

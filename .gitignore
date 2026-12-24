@@ -5,6 +5,8 @@ coverage/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+PROMPT.md
+.kiro/
 
 # Vercel CLI: project link and downloaded tokens
 .vercel

@@ -1,10 +1,8 @@
 import type { EntityType, VaultEntry } from './types';
 
 /**
- * Demo text where every value is fake on purpose: example.com is reserved for docs,
- * 555-01xx numbers are reserved for fiction, 203.0.113.0/24 is a documentation
- * network, 4111 1111 1111 1111 is a public test card and AKIAIOSFODNN7EXAMPLE is
- * AWS's own documentation key. The order number and date show what is left alone.
+ * Every value is reserved for documentation or testing, such as example.com, 555-01xx
+ * numbers and AWS's example key. The order number and the date show what is left alone.
  */
 export const SAMPLE_PROMPT = `Hi! Can you help me write a short, friendly follow-up email?
 
@@ -17,9 +15,8 @@ db_password=Tr0ub4dor&3
 Please sign it from Daniel Okafor, Support Lead at Northwind Labs. Priya said she prefers email over phone.`;
 
 /**
- * A pretend AI answer built from the placeholders that actually exist, so anyone can
- * try Restore without visiting a chatbot. It bends some placeholders the way real
- * models do (no brackets, lower case) and invents one, to show the warning.
+ * A pretend AI reply, so Restore can be tried without a chatbot. Some placeholders are
+ * bent the way real models bend them, with no brackets or in lower case.
  */
 export function buildSampleReply(entries: readonly VaultEntry[]): string {
   const first = (type: EntityType) => entries.find((e) => e.type === type)?.placeholder;

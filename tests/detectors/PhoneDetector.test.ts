@@ -22,12 +22,12 @@ describe('PhoneDetector', () => {
     expect(valuesFound(detector, `You can reach me on ${phone} after 5pm.`)).toEqual([phone]);
   });
 
-  it('finds a plain run of digits after a word like "phone"', () => {
+  it('finds bare digits after a word like "phone"', () => {
     expect(valuesFound(detector, 'Phone: 2125550147')).toEqual(['2125550147']);
     expect(valuesFound(detector, 'call me at 9876543210 tomorrow')).toEqual(['9876543210']);
   });
 
-  it('keeps the full international number when a shorter format also matches', () => {
+  it('prefers the full international number', () => {
     expect(valuesFound(detector, 'Call +1 212-555-0147 now')).toEqual(['+1 212-555-0147']);
   });
 

@@ -2,12 +2,8 @@ import { prefersReducedMotion } from './motion';
 
 const GLYPHS = '█▓▒░<>/\\#*+=';
 
-/**
- * Types and deletes phrases in a loop, like someone typing a prompt. Purely visual:
- * the element is aria-hidden and the real placeholder stays on the textarea.
- */
+/** Visual only: the element is aria-hidden and the textarea keeps its real placeholder. */
 export function startTypewriter(element: HTMLElement, phrases: readonly string[]): void {
-  if (phrases.length === 0) return;
   if (prefersReducedMotion()) {
     element.textContent = phrases[0] ?? '';
     return;
@@ -35,7 +31,6 @@ export function startTypewriter(element: HTMLElement, phrases: readonly string[]
   setTimeout(tick, 900);
 }
 
-/** Random glyphs that settle into `finalText` from left to right, like decoding. */
 export function scrambleIn(element: HTMLElement, finalText: string, delayMs = 0, durationMs = 520): void {
   element.textContent = finalText;
   if (prefersReducedMotion()) return;
@@ -55,10 +50,9 @@ export function scrambleIn(element: HTMLElement, finalText: string, delayMs = 0,
   requestAnimationFrame(frame);
 }
 
-/** Counts a number up from zero. */
 export function countUp(element: HTMLElement, target: number, durationMs = 600): void {
   element.textContent = String(target);
-  if (prefersReducedMotion() || target === 0) return;
+  if (prefersReducedMotion()) return;
   const start = performance.now();
   const frame = (now: number): void => {
     const t = Math.min(1, (now - start) / durationMs);

@@ -29,7 +29,6 @@ import { RestoreView } from './views/RestoreView';
 import { SettingsView } from './views/SettingsView';
 import { StarDropView } from './views/StarDropView';
 
-// Models: all logic and data.
 const settings = new SettingsModel();
 const vault = new PlaceholderVault();
 // Order sets priority when two matches are the same length: structured formats first,
@@ -46,13 +45,11 @@ const detectors: Detector[] = [
 const engine = new MaskingEngine(detectors, vault, settings);
 const restorer = new Restorer(vault);
 
-// Views: rendering and user input only.
 const app = query(document, 'body');
 const maskView = new MaskView(app);
 const restoreView = new RestoreView(app);
 const settingsView = new SettingsView(app);
 
-// Controllers: the only place where views and models meet.
 new MaskController(maskView, engine, settings, vault).init();
 new RestoreController(restoreView, restorer, vault).init();
 new SettingsController(settingsView, settings).init();

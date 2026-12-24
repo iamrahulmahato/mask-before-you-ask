@@ -10,7 +10,6 @@ export interface RestoreViewState {
   unknownPlaceholders: readonly string[];
 }
 
-/** The reply box, the restored result, and the session vault table. */
 export class RestoreView {
   private readonly form: HTMLFormElement;
   private readonly input: HTMLTextAreaElement;
@@ -46,8 +45,6 @@ export class RestoreView {
     this.copyButton.addEventListener('click', () => void this.copy());
   }
 
-  // ---- User actions ----
-
   onRestore(handler: (reply: string) => void): void {
     this.form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -71,8 +68,6 @@ export class RestoreView {
       if (shouldWarn()) event.preventDefault();
     });
   }
-
-  // ---- Rendering ----
 
   setReplyText(text: string): void {
     this.input.value = text;
@@ -158,8 +153,6 @@ export class RestoreView {
     this.mascot.setBaseMood('idle');
   }
 
-  // ---- Private helpers ----
-
   private renderNotice(state: RestoreViewState): void {
     const { restoredCount, unknownPlaceholders } = state;
     const restored = `${String(restoredCount)} placeholder${restoredCount === 1 ? '' : 's'} restored.`;
@@ -180,7 +173,6 @@ export class RestoreView {
   }
 
   private async copy(): Promise<void> {
-    if (!this.restoredText) return;
     const label = query(this.copyButton, '[data-label]');
     const copied = await copyText(this.restoredText, this.output);
     label.textContent = copied ? 'Copied' : 'Press Ctrl+C';

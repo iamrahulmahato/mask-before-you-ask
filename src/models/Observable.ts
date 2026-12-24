@@ -1,9 +1,6 @@
 export type Listener = () => void;
 
-/**
- * Minimal observer so models can announce changes without knowing who listens.
- * Controllers subscribe; models never reference views or controllers.
- */
+/** Lets a model announce changes without knowing who listens. Controllers subscribe. */
 export class Observable {
   private readonly listeners = new Set<Listener>();
 

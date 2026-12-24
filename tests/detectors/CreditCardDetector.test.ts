@@ -28,7 +28,7 @@ describe('CreditCardDetector', () => {
     expect(valuesFound(detector, text)).toEqual([]);
   });
 
-  it('implements the Luhn checksum', () => {
+  it('checks the Luhn checksum', () => {
     expect(passesLuhn('79927398713')).toBe(true);
     expect(passesLuhn('79927398710')).toBe(false);
   });

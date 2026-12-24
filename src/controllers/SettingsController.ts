@@ -2,7 +2,7 @@ import type { SettingsModel } from '../models/SettingsModel';
 import { ENTITY_INFO, ENTITY_TYPES } from '../models/types';
 import type { SettingsView, SettingsViewState } from '../views/SettingsView';
 
-/** Settings flow: every change goes into the model, and the model's change event redraws the view. */
+/** Handlers only change the model. The model's change event then redraws the view. */
 export class SettingsController {
   constructor(
     private readonly view: SettingsView,

@@ -1,7 +1,4 @@
-/**
- * Every kind of private data the app knows about. The key doubles as the placeholder
- * prefix ([EMAIL_1]), so adding a type here is all the masking side needs.
- */
+/** Each key is also the placeholder prefix, as in [EMAIL_1]. */
 export const ENTITY_INFO = {
   EMAIL: { label: 'Email addresses', singular: 'email', plural: 'emails' },
   PHONE: { label: 'Phone numbers', singular: 'phone number', plural: 'phone numbers' },
@@ -25,10 +22,7 @@ export interface Match {
   value: string;
 }
 
-/**
- * The input split into pieces. One list drives both panes: the original view shows
- * `text`, the masked view shows `placeholder` for masked pieces.
- */
+/** One list drives both panes: the original shows `text`, the masked pane shows `placeholder`. */
 export type Segment =
   | { kind: 'text'; text: string }
   | { kind: 'masked'; text: string; type: EntityType; placeholder: string }

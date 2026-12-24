@@ -1,12 +1,8 @@
 import type { Match } from './types';
 
 /**
- * Keeps the longest matches and drops any match that overlaps one already kept.
- * Longest wins because the longer span is almost always the more complete reading:
- * "priya@example.com" beats a name match on "priya" inside it.
- *
- * Ties go to the earlier position, then to the earlier item in `matches`, so callers
- * control priority through order. Spans in `blocked` are treated as already taken.
+ * Longest wins, because the longer span is usually the fuller reading (an email over a
+ * name inside it). Ties go to the earlier start, then the earlier item, so order sets priority.
  */
 export function pickLongest(matches: readonly Match[], blocked: readonly Match[] = []): Match[] {
   const ranked = matches

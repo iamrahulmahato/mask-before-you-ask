@@ -37,7 +37,7 @@ describe('SettingsModel', () => {
     });
   });
 
-  it('keeps values visible regardless of capitalisation, and can mask them again', () => {
+  it('keeps and re-masks values in any capitalisation', () => {
     const settings = new SettingsModel();
     settings.keepVisible('Priya');
     expect(settings.isKeptVisible('PRIYA')).toBe(true);

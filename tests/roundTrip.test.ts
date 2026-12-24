@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AI_INSTRUCTION } from '../src/models/MaskingEngine';
 import { buildSampleReply, SAMPLE_PROMPT } from '../src/models/samples';
-import { createModels } from './createApp';
+import { createModels } from './createModels';
 import { FAKE } from './fixtures/fakeSecrets';
 
 describe('mask, then restore', () => {
@@ -22,7 +22,7 @@ describe('mask, then restore', () => {
     expect(restorer.restore(maskedText).text).toBe(text);
   });
 
-  it('masks everything private in the sample and leaves the date and order number', () => {
+  it('masks the sample but keeps the date and order number', () => {
     const { engine, settings } = createModels();
     settings.setAddInstruction(false);
     const { maskedText, counts } = engine.mask(SAMPLE_PROMPT);
@@ -34,7 +34,7 @@ describe('mask, then restore', () => {
     expect(counts).toEqual({ EMAIL: 1, PHONE: 1, CARD: 1, SECRET: 2, IP: 1, PERSON: 3 });
   });
 
-  it('restores the sample AI reply and flags the invented placeholder', () => {
+  it('restores the sample reply and flags the made-up placeholder', () => {
     const { engine, restorer, vault } = createModels();
     engine.mask(SAMPLE_PROMPT);
     const reply = buildSampleReply(vault.entries());

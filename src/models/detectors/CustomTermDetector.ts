@@ -2,11 +2,7 @@ import { findAll, wholeWord, type Detector } from './Detector';
 import { pickLongest } from '../overlaps';
 import type { Match } from '../types';
 
-/**
- * Masks the words the user always wants hidden, like a company or project name.
- * Terms come from a function rather than a copy so the detector always sees the
- * current settings without anyone having to keep two lists in sync.
- */
+/** Terms come from a function, not a copy, so the detector always sees the current settings. */
 export class CustomTermDetector implements Detector {
   readonly type = 'TERM';
 

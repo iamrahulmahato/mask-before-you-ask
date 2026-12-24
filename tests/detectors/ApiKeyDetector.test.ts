@@ -32,7 +32,7 @@ describe('ApiKeyDetector', () => {
     expect(valuesFound(detector, text)).toEqual([value]);
   });
 
-  it('reports a key once when a format and a keyword both match it', () => {
+  it('reports a key once when two patterns match it', () => {
     expect(valuesFound(detector, `AWS_ACCESS_KEY_ID=${FAKE.awsKeyId}`)).toEqual([FAKE.awsKeyId]);
   });
 

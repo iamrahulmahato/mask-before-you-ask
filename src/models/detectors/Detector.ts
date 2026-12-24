@@ -10,20 +10,16 @@ export interface Detector {
   detect(text: string): Match[];
 }
 
-/** Shared helper so every detector builds matches the same way. */
 export function toMatch(type: EntityType, text: string, start: number, end: number): Match {
   return { type, start, end, value: text.slice(start, end) };
 }
 
-/** Every match of `pattern` (which must use the g flag) as a Match of `type`. */
+/** `pattern` must have the g flag, because matchAll throws without it. */
 export function findAll(type: EntityType, text: string, pattern: RegExp): Match[] {
   return [...text.matchAll(pattern)].map((m) => toMatch(type, text, m.index, m.index + m[0].length));
 }
 
-/**
- * A pattern for `term` as a whole word, so "Ava" does not match inside "Java".
- * Unicode-aware, so it also works for names like "Zoë" or "Łukasz".
- */
+/** Whole words only, so "Ava" is not found inside "Java". Unicode-aware for names like "Zoë". */
 export function wholeWord(term: string, flags: string): RegExp {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(String.raw`(?<![\p{L}\p{N}_])${escaped}(?![\p{L}\p{N}_])`, `g${flags}u`);

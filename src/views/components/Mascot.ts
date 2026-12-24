@@ -16,12 +16,9 @@ const EYES = [
 
 let instances = 0;
 
-/**
- * The ghost mascot. It only knows moods; the view that owns it decides which mood
- * fits the moment. All motion lives in CSS, keyed on data-mood.
- */
+/** All motion lives in CSS, keyed on data-mood. The view that owns the mascot picks the mood. */
 export class Mascot {
-  readonly element: SVGSVGElement;
+  private readonly element: SVGSVGElement;
   private baseMood: Mood = 'idle';
   private revertTimer = 0;
   private winkTimer = 0;
@@ -59,7 +56,6 @@ export class Mascot {
     this.winkTimer = window.setTimeout(() => { this.element.classList.remove('is-winking'); }, 1100);
   }
 
-  /** Eyes drift towards the pointer, a few pixels at most. */
   private followPointer(): void {
     let frame = 0;
     window.addEventListener('pointermove', (event) => {

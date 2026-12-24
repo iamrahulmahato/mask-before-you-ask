@@ -1,13 +1,5 @@
-/* =========================================================================
-   Mask Before You Ask
-   Dark "portal" look from the reference video, playful pink/lime accents from
-   the CreateMyTest style guide, and a ghost mascot inspired by Bloub.
-   ========================================================================= */
-
-/* ---- Tokens ------------------------------------------------------------ */
 :root {
   --bg: #020202;
-  --surface: rgb(18 22 20 / 0.78);
   --line: rgb(255 255 255 / 0.08);
   --line-strong: rgb(255 255 255 / 0.14);
   --text: #f2f5f3;
@@ -46,7 +38,6 @@
 [data-type='PERSON'] { --type: var(--c-person); }
 [data-type='TERM'] { --type: var(--c-term); }
 
-/* ---- Base -------------------------------------------------------------- */
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -63,7 +54,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Dotted grid behind everything, like a design canvas. */
 body::before {
   content: '';
   position: fixed;
@@ -123,7 +113,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .skip-link:focus { transform: none; }
 
-/* ---- Buttons & form controls ------------------------------------------ */
 .btn {
   position: relative;
   display: inline-flex;
@@ -161,7 +150,6 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 .btn--primary:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.3), 0 16px 40px -8px rgb(25 195 125 / 0.85); }
 .btn--primary:active { transform: scale(0.96); }
-/* A sweep of light across the button, as in the reference video. */
 .btn--primary::after {
   content: '';
   position: absolute;
@@ -273,7 +261,6 @@ kbd {
 .switch:checked::before { transform: translateX(16px); }
 .switch:focus-visible { outline-offset: 2px; border-radius: 999px; }
 
-/* ---- Top bar ------------------------------------------------------------ */
 .topbar {
   position: sticky;
   top: 0;
@@ -317,7 +304,6 @@ kbd {
 .status-pill__dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
 .status-pill__dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: ping 2s var(--ease-out) infinite; }
 
-/* ---- Hero --------------------------------------------------------------- */
 .hero {
   position: relative;
   display: grid;
@@ -331,7 +317,6 @@ kbd {
 
 .hero__fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 
-/* The big green lens from the reference video. */
 .portal {
   position: absolute;
   left: 50%;
@@ -468,7 +453,6 @@ kbd {
 .hero__line:nth-child(1) { animation-delay: 0.2s; }
 .hero__line:nth-child(2) { animation-delay: 0.32s; }
 
-/* The pink highlight from the CreateMyTest headline, with a hard offset shadow. */
 .marker {
   display: inline-block;
   padding: 0 0.16em 0.04em;
@@ -499,7 +483,6 @@ kbd {
   white-space: nowrap;
 }
 
-/* ---- Prompt card (hero input and restore input) ------------------------ */
 .prompt {
   position: relative;
   isolation: isolate;
@@ -655,7 +638,6 @@ kbd {
 .trust li { display: inline-flex; align-items: center; gap: 8px; }
 .trust .icon { width: 17px; height: 17px; color: var(--mint); }
 
-/* Rotating text badge from the CreateMyTest hero. */
 .spin-badge {
   position: absolute;
   right: clamp(16px, 7vw, 120px);
@@ -675,7 +657,6 @@ kbd {
 .spin-badge__ring { transform-origin: 60px 60px; animation: spin 18s linear infinite; }
 .spin-badge__lock { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---- Marquee ribbon ------------------------------------------------------ */
 .ribbon { position: relative; height: 150px; margin: -30px 0 -20px; overflow: clip; pointer-events: none; }
 .ribbon__band { position: absolute; left: -5vw; width: 110vw; padding: 14px 0; overflow: hidden; }
 .ribbon__band--back { top: 40px; transform: rotate(2.2deg); background: #0d1310; border-block: 1px solid var(--line); color: var(--text-3); }
@@ -686,7 +667,6 @@ kbd {
 .ribbon__star { color: var(--lime); font-size: 18px; }
 .ribbon__band--front .ribbon__star { color: #160a10; }
 
-/* ---- Sections and windows ---------------------------------------------- */
 .section { width: min(1320px, 100%); margin: 0 auto; padding: clamp(64px, 9vw, 112px) clamp(16px, 4vw, 40px) 0; }
 .section__head { max-width: 720px; margin: 0 auto 40px; text-align: center; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--mint); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -733,7 +713,6 @@ kbd {
 .window__title { color: var(--text-2); font: 400 14px var(--mono); }
 .window__title span { color: var(--mint); }
 
-/* ---- Review ------------------------------------------------------------- */
 .review { min-width: 0; padding: 20px; }
 .stats { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 16px; }
 .stats__summary { font-size: 15.5px; font-weight: 500; }
@@ -783,7 +762,6 @@ kbd {
 .empty__bars i:nth-child(2) { width: 78%; }
 .empty__bars i:nth-child(3) { width: 55%; }
 
-/* Highlighted private items in the original text. */
 .hl {
   display: inline;
   max-width: 100%;
@@ -819,7 +797,6 @@ kbd {
 .ph.is-linked { box-shadow: 0 0 0 2px var(--type), 0 0 22px color-mix(in srgb, var(--type) 55%, transparent); }
 .hl.is-new { animation: hl-in 0.6s var(--ease-spring) both; animation-delay: calc(var(--i) * 40ms + 380ms); }
 
-/* Placeholders in the masked text. */
 .ph {
   padding: 1px 4px;
   border-radius: 6px;
@@ -843,7 +820,6 @@ kbd {
   line-height: 1.55;
 }
 
-/* ---- Settings panel ------------------------------------------------------ */
 .settings {
   display: flex;
   flex-direction: column;
@@ -903,7 +879,6 @@ details[open] > summary .acc__chevron { transform: rotate(180deg); }
 .switch-row label { font-size: 14px; font-weight: 500; cursor: pointer; }
 .switch-row .field-help { grid-column: 2; padding: 0; }
 
-/* ---- Restore ------------------------------------------------------------ */
 .vault-pill {
   display: inline-flex;
   align-items: center;
@@ -960,7 +935,6 @@ details[open] > summary .acc__chevron { transform: rotate(180deg); }
 .vault__table td:first-child { width: 160px; }
 .vault__value { font-family: var(--mono); overflow-wrap: anywhere; }
 
-/* ---- How it works -------------------------------------------------------- */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: step; }
 .step {
   position: relative;
@@ -989,7 +963,6 @@ details[open] > summary .acc__chevron { transform: rotate(180deg); }
 .step__icon--lime { background: var(--lime); }
 .step__icon--green { background: var(--green); }
 
-/* ---- Privacy ------------------------------------------------------------ */
 .privacy {
   position: relative;
   display: grid;
@@ -1015,7 +988,6 @@ details[open] > summary .acc__chevron { transform: rotate(180deg); }
 .callout { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid rgb(255 181 71 / 0.35); border-radius: 16px; background: rgb(255 181 71 / 0.08); color: #ffe0ae; font-size: 14.5px; }
 .callout .icon { color: var(--amber); }
 
-/* ---- "Made by" drop-down ------------------------------------------------ */
 .star-drop {
   position: fixed;
   top: 76px;
@@ -1064,13 +1036,11 @@ details[open] > summary .acc__chevron { transform: rotate(180deg); }
 .btn--star:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 12px 28px -8px rgb(245 181 42 / 0.9); }
 .btn--star:hover .icon { transform: rotate(72deg) scale(1.2); }
 
-/* ---- Footer ------------------------------------------------------------- */
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; width: min(1320px, 100%); margin: 96px auto 0; padding: 28px clamp(16px, 4vw, 40px) 40px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 14px; }
 .footer strong { color: var(--text); font-weight: 500; }
 .footer a { color: var(--mint); text-decoration-color: rgb(185 246 212 / 0.4); text-underline-offset: 3px; }
 .footer a:hover { text-decoration-color: currentColor; }
 
-/* ---- Mascot ------------------------------------------------------------- */
 .mascot { display: block; width: 100%; height: 100%; overflow: visible; }
 .mascot.is-changing { animation: mascot-pop 0.45s var(--ease-spring); }
 .mascot g,
@@ -1142,7 +1112,6 @@ details[open] > summary .acc__chevron { transform: rotate(180deg); }
 .mascot.is-winking .mascot__eye--right .eye-open { opacity: 0; }
 .mascot.is-winking .mascot__eye--right .eye-closed { opacity: 1; }
 
-/* ---- Keyframes ---------------------------------------------------------- */
 @keyframes shimmer { 0%, 55% { left: -60%; } 100% { left: 140%; } }
 @keyframes attention { 0% { box-shadow: 0 0 0 0 rgb(25 195 125 / 0.7); } 100% { box-shadow: 0 0 0 18px rgb(25 195 125 / 0); } }
 @keyframes attention-red { 0% { box-shadow: 0 0 0 0 rgb(255 122 122 / 0.5); } 100% { box-shadow: 0 0 0 12px rgb(255 122 122 / 0); } }
@@ -1187,7 +1156,6 @@ details[open] > summary .acc__chevron { transform: rotate(180deg); }
 @keyframes wobble { 20% { transform: rotate(-7deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } }
 @keyframes zzz { 0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -12px); } }
 
-/* ---- Responsive --------------------------------------------------------- */
 /* Below this width the badge and the lower chips would sit on top of the card. */
 @media (max-width: 1180px) {
   .spin-badge,

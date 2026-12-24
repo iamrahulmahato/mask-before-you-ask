@@ -9,7 +9,7 @@ describe('PlaceholderVault', () => {
     expect(vault.placeholderFor('PERSON', 'Priya')).toBe('[PERSON_1]');
   });
 
-  it('returns the existing placeholder for a value it has seen', () => {
+  it('reuses the placeholder for a known value', () => {
     const vault = new PlaceholderVault();
     vault.placeholderFor('PERSON', 'Priya');
     expect(vault.placeholderFor('PERSON', 'Priya')).toBe('[PERSON_1]');

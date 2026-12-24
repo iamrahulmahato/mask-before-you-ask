@@ -50,7 +50,7 @@ describe('Restorer', () => {
     );
   });
 
-  it('does not touch ordinary words that only resemble a placeholder', () => {
+  it('leaves prose like "term 1" alone', () => {
     const text = 'See term 1 of the contract, card 2 in the deck and person 1 on the list.';
     expect(restored(text)).toBe(text);
   });
@@ -77,7 +77,7 @@ describe('Restorer', () => {
     ]);
   });
 
-  it('returns the reply unchanged when there is nothing to restore', () => {
+  it('returns a reply without placeholders unchanged', () => {
     const result = restorer.restore('No placeholders here.');
     expect(result).toEqual({
       segments: [{ kind: 'text', text: 'No placeholders here.' }],

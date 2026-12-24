@@ -5,11 +5,7 @@ export type AddTermResult = { ok: true } | { ok: false; error: string };
 
 const MAX_TERM_LENGTH = 100;
 
-/**
- * What the user has chosen: which detectors run, extra terms to always mask, values to
- * leave visible (false positives), and whether to add the instruction line.
- * Kept in memory like the vault, because custom terms and kept values are private too.
- */
+/** Kept in memory like the vault, because custom terms and kept values are private too. */
 export class SettingsModel extends Observable {
   private readonly enabled = new Set<EntityType>(ENTITY_TYPES);
   private terms: string[] = [];
@@ -48,7 +44,6 @@ export class SettingsModel extends Observable {
     this.notify();
   }
 
-  /** The user says this value is not private (a false positive). */
   keepVisible(value: string): void {
     this.kept.set(keyOf(value), value);
     this.notify();
@@ -76,7 +71,7 @@ export class SettingsModel extends Observable {
     this.notify();
   }
 
-  /** Forgets everything the user typed. Detector toggles are preferences, so they stay. */
+  /** Detector toggles are preferences, not user data, so they stay. */
   clearUserData(): void {
     this.terms = [];
     this.kept.clear();

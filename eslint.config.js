@@ -35,7 +35,6 @@ export default defineConfig(
     },
   },
 
-  // Models: pure logic and data. No DOM, no storage, no network, no imports from other layers.
   {
     files: ['src/models/**/*.ts'],
     rules: {
@@ -52,7 +51,6 @@ export default defineConfig(
     },
   },
 
-  // Views: render and report. They may share the models' type definitions, never their code.
   {
     files: ['src/views/**/*.ts'],
     rules: {
@@ -68,7 +66,6 @@ export default defineConfig(
     },
   },
 
-  // Controllers: connect views and models, but leave the DOM to the views.
   {
     files: ['src/controllers/**/*.ts'],
     rules: {

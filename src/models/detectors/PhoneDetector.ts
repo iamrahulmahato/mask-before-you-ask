@@ -1,4 +1,4 @@
-import { toMatch, type Detector } from './Detector';
+import { findAll, toMatch, type Detector } from './Detector';
 import { pickLongest } from '../overlaps';
 import type { Match } from '../types';
 
@@ -7,10 +7,7 @@ import type { Match } from '../types';
 const START = String.raw`(?<![\w+#@$€£/.-])`;
 const END = String.raw`(?![\w@]|[.-]\d)`;
 
-/**
- * Each entry is one well-known way of writing a phone number. A bare run of digits is
- * deliberately missing: on its own it is as likely to be an order or account number.
- */
+/** A bare run of digits is left out on purpose: on its own it is as likely an order number. */
 const FORMATS: RegExp[] = [
   // International: +44 20 7946 0958, +1 (212) 555-0147, +4915112345678
   new RegExp(String.raw`${START}\+\d{1,3}(?:[ .-]?\(\d{1,4}\)|[ .-]?\d{1,5}){1,6}${END}`, 'g'),
@@ -36,12 +33,7 @@ export class PhoneDetector implements Detector {
   readonly type = 'PHONE';
 
   detect(text: string): Match[] {
-    const candidates: Match[] = [];
-    for (const format of FORMATS) {
-      for (const m of text.matchAll(format)) {
-        candidates.push(toMatch(this.type, text, m.index, m.index + m[0].length));
-      }
-    }
+    const candidates = FORMATS.flatMap((format) => findAll(this.type, text, format));
     for (const m of text.matchAll(AFTER_KEYWORD)) {
       const number = m[1] ?? '';
       const end = m.index + m[0].length;

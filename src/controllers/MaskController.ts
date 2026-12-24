@@ -5,12 +5,8 @@ import type { SettingsModel } from '../models/SettingsModel';
 import { ENTITY_TYPES, type MaskResult } from '../models/types';
 import type { MaskView, MaskViewState } from '../views/MaskView';
 
-/**
- * Mask flow: view reports an action, the engine does the work, the view shows the result.
- * It also re-masks the same text whenever the settings change, so toggles feel instant.
- */
 export class MaskController {
-  /** The text that was last masked. Settings changes re-run the engine on this text. */
+  /** The last masked text. It is masked again whenever the settings change. */
   private source: string | null = null;
 
   constructor(
@@ -27,8 +23,8 @@ export class MaskController {
     this.view.onExample(() => {
       this.view.setInputText(SAMPLE_PROMPT);
     });
-    this.view.onToggleItem((value, masked) => {
-      if (masked) this.settings.keepVisible(value);
+    this.view.onToggleItem((value, isMasked) => {
+      if (isMasked) this.settings.keepVisible(value);
       else this.settings.maskAgain(value);
     });
     this.view.onClear(() => {

@@ -6,10 +6,7 @@ import type { Match } from '../types';
 // Titles stay visible ("Dr. [PERSON_1]") because they help the AI and identify nobody.
 const HONORIFIC = /^(?:mr|mrs|ms|miss|mx|dr|prof|sir|madam|dame|lord|lady)\.?\s+/i;
 
-/**
- * Person names via compromise, a small rule-based NLP library that runs in the
- * browser. No model download and no server, which keeps the privacy promise.
- */
+/** compromise is rule-based and runs in the browser, with no model download and no server. */
 export class NameDetector implements Detector {
   readonly type = 'PERSON';
 

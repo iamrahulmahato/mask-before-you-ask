@@ -21,10 +21,6 @@ const TYPEWRITER_PHRASES = [
 
 const CONFIRM_MS = 3500;
 
-/**
- * The hero input and the review panes. It shows what the controller gives it and
- * reports what the user does. It never decides what is private.
- */
 export class MaskView {
   private readonly form: HTMLFormElement;
   private readonly input: HTMLTextAreaElement;
@@ -68,8 +64,6 @@ export class MaskView {
     this.bindLinkedHover();
   }
 
-  // ---- User actions, reported to the controller ----
-
   onMask(handler: (text: string) => void): void {
     this.form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -89,12 +83,11 @@ export class MaskView {
     }
   }
 
-  /** `masked` tells the controller whether the clicked item is currently hidden. */
-  onToggleItem(handler: (value: string, masked: boolean) => void): void {
+  onToggleItem(handler: (value: string, isMasked: boolean) => void): void {
     this.original.addEventListener('click', (event) => {
       const button = event.target instanceof Element ? event.target.closest('.hl') : null;
       const segment = button ? this.segmentOf.get(button) : undefined;
-      if (segment && segment.kind !== 'text') handler(segment.text, segment.kind === 'masked');
+      if (segment) handler(segment.text, segment.kind === 'masked');
     });
   }
 
@@ -112,8 +105,6 @@ export class MaskView {
       handler();
     });
   }
-
-  // ---- Rendering, called by the controller ----
 
   setInputText(text: string): void {
     this.input.value = text;
@@ -152,8 +143,6 @@ export class MaskView {
     this.mascot.setBaseMood('idle');
     this.mascot.setMood('sleep', 2600);
   }
-
-  // ---- Private helpers ----
 
   private renderOriginal(segments: readonly Segment[], animate: boolean): void {
     let index = 0;
@@ -218,16 +207,15 @@ export class MaskView {
     this.spawnRipples();
     await wait(prefersReducedMotion() ? 0 : 700);
     this.mascot.setMood(foundSomething ? 'masked' : 'idle');
-    const review = query(document, '#review');
+    const review = query(this.root, '#review');
     if (review.getBoundingClientRect().top > window.innerHeight * 0.4) {
       review.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
-  /** Rings that spread out from the card, like the pulse in the reference animation. */
   private spawnRipples(): void {
     if (prefersReducedMotion()) return;
-    const hero = query(document, '.portal');
+    const hero = query(this.root, '.portal');
     replayClass(hero, 'is-pulsing');
     for (let i = 0; i < 3; i++) {
       const ring = h('span', { className: 'ripple' });
@@ -238,7 +226,6 @@ export class MaskView {
   }
 
   private async copy(): Promise<void> {
-    if (!this.maskedText) return;
     const label = query(this.copyButton, '[data-label]');
     const copied = await copyText(this.maskedText, this.masked);
     label.textContent = copied ? 'Copied' : 'Press Ctrl+C';

@@ -1,4 +1,4 @@
-import { toMatch, type Detector } from './Detector';
+import { findAll, type Detector } from './Detector';
 import type { Match } from '../types';
 
 // Practical rather than RFC-complete: the RFC allows forms nobody pastes into a chat,
@@ -9,6 +9,6 @@ export class EmailDetector implements Detector {
   readonly type = 'EMAIL';
 
   detect(text: string): Match[] {
-    return [...text.matchAll(EMAIL)].map((m) => toMatch(this.type, text, m.index, m.index + m[0].length));
+    return findAll(this.type, text, EMAIL);
   }
 }

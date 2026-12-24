@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { SAMPLE_PROMPT } from '../src/models/samples';
-import { createModels } from './createApp';
+import { createModels } from './createModels';
 
 describe('performance', () => {
   // A guard against regex blow-ups and quadratic overlap handling, not a benchmark,
   // so the limit is loose enough for slow CI machines.
-  it('masks a 100 KB paste (a long log or document) in a few seconds at most', () => {
+  it('masks 100 KB of text in under 5 seconds', () => {
     const { engine } = createModels();
     const text = Array.from({ length: 200 }, (_, i) => `${SAMPLE_PROMPT}\nRequest ${String(i)} from 10.0.${String(i)}.7\n`).join('\n');
     expect(text.length).toBeGreaterThan(100_000);

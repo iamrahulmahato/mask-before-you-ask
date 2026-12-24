@@ -1,4 +1,4 @@
-import { toMatch, type Detector } from './Detector';
+import { findAll, type Detector } from './Detector';
 import { pickLongest } from '../overlaps';
 import type { Match } from '../types';
 
@@ -15,11 +15,8 @@ export class IpAddressDetector implements Detector {
   readonly type = 'IP';
 
   detect(text: string): Match[] {
-    const matches = [...text.matchAll(IPV4)].map((m) => toMatch(this.type, text, m.index, m.index + m[0].length));
-    for (const m of text.matchAll(IPV6_CANDIDATE)) {
-      if (isIpv6(m[0])) matches.push(toMatch(this.type, text, m.index, m.index + m[0].length));
-    }
-    return pickLongest(matches);
+    const ipv6 = findAll(this.type, text, IPV6_CANDIDATE).filter((m) => isIpv6(m.value));
+    return pickLongest([...findAll(this.type, text, IPV4), ...ipv6]);
   }
 }
 

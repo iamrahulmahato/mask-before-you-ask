@@ -9,14 +9,10 @@ interface Particle {
   phase: number;
 }
 
-/**
- * Glowing dust drifting through the hero. Drawn on a canvas because a few hundred DOM
- * nodes would cost far more. It pauses while off screen or in a background tab.
- */
+/** A canvas, because a few hundred DOM nodes would cost far more. Pauses while off screen. */
 export function startParticles(canvas: HTMLCanvasElement): void {
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  const ctx = context;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   let width = 0;
   let height = 0;
   let particles: Particle[] = [];
@@ -30,7 +26,9 @@ export function startParticles(canvas: HTMLCanvasElement): void {
     height = canvas.clientHeight;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
+    // Resizing a canvas resets its drawing state, so the transform and colour are set again.
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.fillStyle = '#b9f6d4';
     const count = Math.round(Math.min(140, (width * height) / 9000));
     particles = Array.from({ length: count }, () => spawn(width, height, true));
   };
@@ -57,11 +55,7 @@ export function startParticles(canvas: HTMLCanvasElement): void {
   };
 
   resize();
-  ctx.fillStyle = '#b9f6d4';
-  window.addEventListener('resize', () => {
-    resize();
-    ctx.fillStyle = '#b9f6d4';
-  });
+  window.addEventListener('resize', resize);
   window.addEventListener('pointermove', (event) => {
     pointerX = event.clientX / window.innerWidth - 0.5;
     pointerY = event.clientY / window.innerHeight - 0.5;

@@ -8,7 +8,6 @@ export interface SettingsViewState {
   addInstruction: boolean;
 }
 
-/** The detection panel: type switches, custom terms, kept-visible values, instruction line. */
 export class SettingsView {
   private readonly toggles: HTMLElement;
   private readonly termForm: HTMLFormElement;
@@ -31,8 +30,6 @@ export class SettingsView {
       this.showTermError(null);
     });
   }
-
-  // ---- User actions ----
 
   onToggleType(handler: (type: EntityType, enabled: boolean) => void): void {
     this.toggles.addEventListener('change', (event) => {
@@ -66,7 +63,7 @@ export class SettingsView {
       const value = button?.closest('li')?.querySelector('.kept__value')?.textContent;
       if (value == null) return;
       handler(value);
-      query(this.root, '#kept-list').closest('details')?.querySelector('summary')?.focus();
+      this.keptList.closest('details')?.querySelector('summary')?.focus();
     });
   }
 
@@ -75,8 +72,6 @@ export class SettingsView {
       handler(this.instruction.checked);
     });
   }
-
-  // ---- Rendering ----
 
   render(state: SettingsViewState): void {
     if (this.switches.size === 0) this.buildToggles(state.types);

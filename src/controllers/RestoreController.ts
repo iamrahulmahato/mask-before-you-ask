@@ -3,7 +3,6 @@ import type { Restorer } from '../models/Restorer';
 import { buildSampleReply } from '../models/samples';
 import type { RestoreView } from '../views/RestoreView';
 
-/** Restore flow: reply in, original details back, unknown placeholders flagged. */
 export class RestoreController {
   constructor(
     private readonly view: RestoreView,

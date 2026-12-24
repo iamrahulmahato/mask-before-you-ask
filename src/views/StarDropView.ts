@@ -2,11 +2,7 @@ import { query } from './dom';
 
 const SLIDE_OUT_MS = 450;
 
-/**
- * The "Made by" card that drops down once per visit. It has no model, so it needs no
- * controller: main.ts only tells it when to appear. Being dismissed is not saved,
- * because the app stores nothing, so the card can show again on the next visit.
- */
+/** Closing the card is not remembered, because the app stores nothing, so it shows on every visit. */
 export class StarDropView {
   private readonly card: HTMLElement;
 

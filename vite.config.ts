@@ -2,10 +2,8 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 /**
- * The page never needs the network, so the policy says so. With connect-src 'none'
- * the browser itself refuses fetch, XHR, WebSocket and sendBeacon, even if a future
- * dependency tried to phone home. Trusted Types makes string-to-HTML sinks such as
- * innerHTML throw, which backs up the "no innerHTML" lint rule at runtime.
+ * connect-src 'none' makes the browser block fetch, XHR and WebSockets from the page.
+ * Trusted Types make innerHTML with a plain string throw, which backs up the lint rule.
  */
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
