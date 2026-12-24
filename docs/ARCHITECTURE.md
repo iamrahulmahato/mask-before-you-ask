@@ -181,7 +181,7 @@ sequenceDiagram
 
 **No UI framework.** The UI has three views and a few dozen elements. A framework would add a dependency and a layer between the code and the DOM. Plain TypeScript shows the MVC split directly and keeps the bundle small; compromise is most of it.
 
-**One class per detector.** Every detector implements the same two-member `Detector` interface. The engine does not know which detectors exist; `main.ts` passes in a list. A new detector is one new file and one line in that list, and it can be tested on its own.
+**One class per detector.** Every detector implements the same two-member `Detector` interface. The engine does not know which detectors exist; `main.ts` passes in a list. A new detector is one new file and one line in that list, and it can be tested on its own. A new kind of data also needs an entry in `ENTITY_INFO`, a case in the vault's normalisation (TypeScript points to it) and a colour in `main.css`.
 
 **Longest match wins.** A longer span is usually the more complete reading: `priya@example.com` beats a name match on `priya` inside it. Masked spans are chosen before kept-visible ones, so a value the user chose to show cannot hide a different secret that overlaps it.
 
