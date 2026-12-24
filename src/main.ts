@@ -27,7 +27,6 @@ import { startAmbientEffects } from './views/effects/ambient';
 import { MaskView } from './views/MaskView';
 import { RestoreView } from './views/RestoreView';
 import { SettingsView } from './views/SettingsView';
-import { StarDropView } from './views/StarDropView';
 
 const settings = new SettingsModel();
 const vault = new PlaceholderVault();
@@ -54,6 +53,5 @@ new MaskController(maskView, engine, settings, vault).init();
 new RestoreController(restoreView, restorer, vault).init();
 new SettingsController(settingsView, settings).init();
 
-// Outside MVC on purpose: neither has a model, so there is nothing for a controller to do.
+// Outside MVC on purpose: decoration has no model, so there is nothing for a controller to do.
 startAmbientEffects(app);
-new StarDropView(app).showAfter(3500);

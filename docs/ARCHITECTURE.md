@@ -96,7 +96,6 @@ src/
     MaskView.ts           Text box, review panes, summary, copy and clear buttons
     RestoreView.ts        Reply box, restored text, warnings, vault table, leave-page warning
     SettingsView.ts       Detection switches, custom terms, kept-visible list
-    StarDropView.ts       The "Made by" card (no model, so no controller)
     dom.ts                Small DOM helpers: query, h, svg, icon, copyText
     components/Mascot.ts  The ghost mascot. It has moods, and views choose which one to show
     effects/              Decoration: particles, ribbons, typewriter, scramble
