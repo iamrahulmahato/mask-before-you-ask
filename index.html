@@ -3,12 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Remove names, emails, phone numbers, API keys and card numbers before you paste text into an AI chatbot, then put them back into the reply. Runs entirely in your browser." />
+    <title>Mask Before You Ask: Redact Private Data Before ChatGPT</title>
+    <meta name="description" content="Hide names, emails, API keys and card numbers before you paste text into ChatGPT or any AI, then restore them in the reply. Nothing leaves your browser." />
+    <meta name="author" content="Rahul Mahato" />
+    <!-- The same build is also served from GitHub Pages; search engines should list this address. -->
+    <link rel="canonical" href="https://mask-before-you-ask.vercel.app/" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#020202" />
-    <title>Mask Before You Ask: hide private data before you prompt an AI</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mask Before You Ask" />
+    <meta property="og:title" content="Mask Before You Ask: Redact Private Data Before ChatGPT" />
+    <meta property="og:description" content="Hide names, emails, API keys and card numbers before you paste text into ChatGPT or any AI, then restore them in the reply. Nothing leaves your browser." />
+    <meta property="og:url" content="https://mask-before-you-ask.vercel.app/" />
+    <meta property="og:image" content="https://mask-before-you-ask.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A ghost wearing a pink mask next to the words Mask before you ask" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Mask Before You Ask",
+        "url": "https://mask-before-you-ask.vercel.app/",
+        "description": "A browser tool that replaces names, emails, phone numbers, API keys, card numbers and IP addresses with placeholders before you paste text into ChatGPT or another AI, then restores them in the reply. It has no backend, so the text never leaves the device.",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "image": "https://mask-before-you-ask.vercel.app/og-image.png",
+        "author": { "@type": "Person", "name": "Rahul Mahato", "url": "https://github.com/iamrahulmahato" }
+      }
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -335,6 +369,7 @@
         <div class="section__head" data-reveal>
           <p class="kicker">How it works</p>
           <h2 class="section__title" id="how-title">Three steps, zero servers</h2>
+          <p class="section__lede">Use it to redact names, emails, API keys and other private data before you share text with ChatGPT, Claude, Gemini or any other AI chatbot.</p>
         </div>
         <ol class="steps">
           <li class="step" data-reveal data-spotlight>

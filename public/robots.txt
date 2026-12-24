@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mask-before-you-ask.vercel.app/sitemap.xml
